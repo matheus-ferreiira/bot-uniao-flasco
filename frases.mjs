@@ -47,6 +47,25 @@ export const JAIR = {
     '{u} saiu do AFK. Volta pra marcar, tá ok?',
     'Olha quem ressuscitou: {u}! Bora pro campo.',
   ],
+  vitoria: [
+    'Vitória! Missão dada é missão cumprida, talkey?',
+    'Três pontos! Isso aqui é disciplina, tá ok?',
+    'Ganhamos! A imprensa vai ter que engolir, talkey?',
+    'Vitória do União Flasco! Flamengo e Vasco juntos ninguém segura, tá ok?',
+  ],
+  empate: [
+    'Empate. Nem bom, nem ruim. Talkey?',
+    'Um ponto é um ponto, tá ok? Mas dava pra mais.',
+  ],
+  derrota: [
+    'Derrota. Vou abrir uma investigação, talkey? Usem /culpado.',
+    'Perdemos, mas o juiz tava contra nós, tá ok?',
+    'Foi o lag. Com certeza foi o lag, talkey?',
+  ],
+  goleada: [
+    'Isso não foi um jogo, foi um atentado, talkey?',
+    'Tomamos de goleada. Ninguém sai do vestiário até explicar, tá ok?',
+  ],
 };
 
 export const LULA = {
@@ -71,6 +90,19 @@ export const LULA = {
     'Deixa o companheiro descansar, ele trabalhou o dia inteiro.',
     'O companheiro tá em greve, respeita!',
     'Isso aí é falta de investimento em café, companheiro.',
+  ],
+  vitoria: [
+    'Vitória do povo, companheiro!',
+    'Picanha pra todo mundo hoje, companheirada!',
+    'Nunca antes na história deste clube se jogou tanta bola.',
+  ],
+  empate: [
+    'Empate é democracia, companheiro: cada um leva um ponto.',
+  ],
+  derrota: [
+    'Calma, companheiro, a gente reconstrói o time.',
+    'Nunca antes na história deste clube... ah não, isso já aconteceu antes.',
+    'A culpa não é do trabalhador, companheiro. É da EA.',
   ],
 };
 

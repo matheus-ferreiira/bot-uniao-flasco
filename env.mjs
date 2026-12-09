@@ -17,3 +17,4 @@ if (!env.DISCORD_TOKEN) {
   process.exit(1);
 }
 env.GUILD_ID ??= '1580348299305549966';
+env.CLUB_NAME ??= 'União  Flasco'; // nome do clube no Clubes Pro (com dois espaços)

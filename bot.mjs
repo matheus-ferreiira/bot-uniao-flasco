@@ -4,6 +4,7 @@
 import { env } from './env.mjs';
 import { Client, GatewayIntentBits, Events, ChannelType, PermissionFlagsBits, MessageFlags } from 'discord.js';
 import { JAIR, LULA, DEBATES, pick, fill } from './frases.mjs';
+import { criarClube, COMANDOS_CLUBE } from './clube.mjs';
 
 process.on('unhandledRejection', err => console.error('erro não tratado:', err));
 
@@ -148,6 +149,8 @@ async function lulaComenta(channelId, texto, chance = 0.5) {
   if (ch) await ch.send({ content: texto, ...noPing }).catch(err => console.error('Lula não conseguiu falar:', err.message));
 }
 
+const clube = criarClube({ nomeClube: env.CLUB_NAME, lulaComenta, podeConfigurar });
+
 // ---------- Jair ----------
 function makeJair(withMembers) {
   const client = new Client({
@@ -187,8 +190,10 @@ function makeJair(withMembers) {
             },
           ],
         },
+        ...COMANDOS_CLUBE,
       ]);
       agendarConvocacaoDiaria(c);
+      clube.iniciar(guild).catch(err => console.error('clube: erro ao iniciar:', err));
       if (lula?.isReady()) await liberarLula(guild, lula.user.id);
     } catch (err) {
       console.error('erro ao preparar o servidor:', err);
@@ -251,7 +256,9 @@ function makeJair(withMembers) {
   client.on(Events.InteractionCreate, async i => {
     if (!i.isChatInputCommand()) return;
     try {
-      if (i.commandName === 'mito') {
+      if (clube.nomes.has(i.commandName)) {
+        await clube.responder(i);
+      } else if (i.commandName === 'mito') {
         await i.reply(pick(JAIR.mito));
       } else if (i.commandName === 'convocacao') {
         const horario = i.options.getString('horario') ?? 'hoje';
