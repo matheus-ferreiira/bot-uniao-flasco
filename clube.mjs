@@ -168,7 +168,7 @@ export function criarClube({ nomeClube, lulaComenta, podeConfigurar }) {
       const detalhes = [];
       for (const c of achados) {
         const elenco = (await ea.membros(c.clubId)).map(m => m.name).slice(0, 4).join(', ');
-        detalhes.push(`• **${c.nome}**: ID \`${c.clubId}\`, ${c.jogos} jogos${elenco ? `, elenco: ${elenco}` : ''}`);
+        detalhes.push(`• **${c.nome}**: ID \`${c.clubId}\`, ${c.jogos} ${c.jogos === 1 ? 'jogo' : 'jogos'}${elenco ? `, elenco: ${elenco}` : ''}`);
       }
       return i.editReply([
         atual ? `Clube ligado agora: ID \`${atual}\`` : `Nenhum clube ligado. Procurando "${nomeClube}" a cada 10 min.`,
