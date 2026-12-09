@@ -1,0 +1,20 @@
+{
+  "name": "uniao-flasco-bot",
+  "version": "1.0.0",
+  "description": "Bot do Discord do time União Flasco",
+  "main": "bot.mjs",
+  "scripts": {
+    "start": "node bot.mjs",
+    "setup": "node setup.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
